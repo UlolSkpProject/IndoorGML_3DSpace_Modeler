@@ -8,8 +8,28 @@ set(NATIVE_ROOT "${CMAKE_CURRENT_LIST_DIR}")
 set(CORE_ROOT "${NATIVE_ROOT}/core")
 set(VALIDITY_ROOT "${NATIVE_ROOT}/validity")
 set(SHARED_ROOT "${NATIVE_ROOT}/shared")
-set(RUBY_ROOT "${SHARED_ROOT}/third_party/ruby")
 set(MANIFOLD_ROOT "${SHARED_ROOT}/third_party/manifold")
+
+set(INDOOR_GML_RUBY_ABI "3.2" CACHE STRING "Ruby ABI used by the native modules (3.2 or 3.4)")
+set_property(CACHE INDOOR_GML_RUBY_ABI PROPERTY STRINGS "3.2" "3.4")
+set(INDOOR_GML_NATIVE_OUTPUT_ROOT "" CACHE PATH "Optional ABI-specific native output root")
+
+if(INDOOR_GML_RUBY_ABI STREQUAL "3.4")
+    set(RUBY_ROOT "${SHARED_ROOT}/third_party/ruby3.4")
+    set(RUBY_LIBRARY "${RUBY_ROOT}/lib/x64-ucrt-ruby340.lib")
+elseif(INDOOR_GML_RUBY_ABI STREQUAL "3.2")
+    set(RUBY_ROOT "${SHARED_ROOT}/third_party/ruby3.2")
+    set(RUBY_LIBRARY "${RUBY_ROOT}/lib/x64-ucrt-ruby320.lib")
+else()
+    message(FATAL_ERROR "Unsupported INDOOR_GML_RUBY_ABI: ${INDOOR_GML_RUBY_ABI}")
+endif()
+
+if(NOT EXISTS "${RUBY_ROOT}/include/ruby.h")
+    message(FATAL_ERROR "Ruby ${INDOOR_GML_RUBY_ABI} headers not found: ${RUBY_ROOT}/include")
+endif()
+if(NOT EXISTS "${RUBY_LIBRARY}")
+    message(FATAL_ERROR "Ruby ${INDOOR_GML_RUBY_ABI} import library not found: ${RUBY_LIBRARY}")
+endif()
 
 function(indoor_gml_configure_cpp_target target)
     target_compile_features(${target} PRIVATE cxx_std_17)
@@ -25,25 +45,31 @@ function(indoor_gml_configure_ruby_module target output_directory)
         "${RUBY_ROOT}/include"
     )
     target_link_libraries(${target} PRIVATE
-        "${RUBY_ROOT}/lib/x64-ucrt-ruby320.lib"
+        "${RUBY_LIBRARY}"
     )
 
     if(MSVC)
         target_link_options(${target} PRIVATE "/NOIMPLIB" "/NOEXP")
     endif()
 
+    set(configured_output_directory "${output_directory}")
+    if(INDOOR_GML_NATIVE_OUTPUT_ROOT)
+        get_filename_component(output_leaf "${output_directory}" NAME)
+        set(configured_output_directory "${INDOOR_GML_NATIVE_OUTPUT_ROOT}/${output_leaf}")
+    endif()
+
     set_target_properties(${target} PROPERTIES
         PREFIX ""
         SUFFIX ".so"
-        LIBRARY_OUTPUT_DIRECTORY "${output_directory}"
-        RUNTIME_OUTPUT_DIRECTORY "${output_directory}"
+        LIBRARY_OUTPUT_DIRECTORY "${configured_output_directory}"
+        RUNTIME_OUTPUT_DIRECTORY "${configured_output_directory}"
     )
 
     foreach(CONFIGURATION Debug Release RelWithDebInfo MinSizeRel)
         string(TOUPPER "${CONFIGURATION}" CONFIGURATION_UPPER)
         set_target_properties(${target} PROPERTIES
-            "LIBRARY_OUTPUT_DIRECTORY_${CONFIGURATION_UPPER}" "${output_directory}"
-            "RUNTIME_OUTPUT_DIRECTORY_${CONFIGURATION_UPPER}" "${output_directory}"
+            "LIBRARY_OUTPUT_DIRECTORY_${CONFIGURATION_UPPER}" "${configured_output_directory}"
+            "RUNTIME_OUTPUT_DIRECTORY_${CONFIGURATION_UPPER}" "${configured_output_directory}"
         )
     endforeach()
 endfunction()
