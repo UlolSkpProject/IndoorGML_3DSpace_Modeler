@@ -469,6 +469,30 @@ ruby -Itest test\run_all.rb
 - Undo/Redo는 runtime reconciliation이 있지만 SketchUp `active_path`, observer callback, transparent operation이 얽히는 경우 대형 모델에서 재동기화 비용이 발생할 수 있습니다.
 - Edit Mode 밖에서 `IndoorGML_PrimalSpaceFeatures`나 CellSpace group을 직접 이동·삭제하면 runtime과 저장 attribute가 일시적으로 어긋날 수 있습니다. 가능한 한 Edit Mode와 제공 명령으로 수정하세요.
 
+## Third-Party Licenses
+
+### val3dity
+
+- Version: 2.2.0 (Windows x64)
+- License: GNU General Public License v3.0
+- Project: [val3dity](https://github.com/tudelft3d/val3dity)
+- Release & Source Code: [val3dity 2.2.0](https://github.com/tudelft3d/val3dity/releases/tag/2.2.0)
+
+val3dity는 3D Geometry Validation을 위해 사용되는 독립적인 외부 프로그램입니다. 원본 실행 파일을 수정하지 않고 별도의 프로세스로 실행합니다.
+
+val3dity의 저작권 및 라이선스는 원저작권자에게 귀속되며, GPL-3.0에 따라 배포됩니다.
+
+### Manifold
+
+- Version: 3.5.1
+- License: Apache License 2.0
+- Project: [Manifold](https://github.com/elalish/manifold)
+- Source Code: [Manifold v3.5.1](https://github.com/elalish/manifold/tree/v3.5.1)
+
+Manifold는 3D Solid의 기하학적 Boolean 연산 및 교차 검사를 위해 사용되며, Native Validity 모듈에 링크됩니다.
+
+Manifold의 저작권은 원저작권자에게 귀속되며, Apache License 2.0에 따라 사용 및 배포됩니다.
+
 ## References
 
 - [Releases](https://github.com/UlolSkpProject/IndoorGML_3DSpace_Modeler/releases)

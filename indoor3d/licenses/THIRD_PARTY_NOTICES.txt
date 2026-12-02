@@ -1,0 +1,102 @@
+# Third-Party Software Notices
+
+SeoulSpace IndoorGML Modeler
+
+This software incorporates or distributes the following third-party software components. Each component remains subject to its respective copyright notices and license terms.
+
+---
+
+## 1. val3dity
+
+Version: 2.2.0 (Windows x64)  
+License: GPL-3.0  
+Project: https://github.com/tudelft3d/val3dity  
+Release: https://github.com/tudelft3d/val3dity/releases/tag/2.2.0  
+Upstream Source: https://github.com/tudelft3d/val3dity/tree/2.2.0  
+License File: val3dity-LICENSE.txt
+
+Used as a standalone executable for geometric validation.
+
+## 2. Manifold
+
+Version: 3.5.1  
+Copyright: The Manifold Authors  
+License: Apache-2.0  
+Project: https://github.com/elalish/manifold  
+Upstream Source: https://github.com/elalish/manifold/tree/v3.5.1  
+License File: manifold-LICENSE.txt
+
+Linked into the Native Validity module for solid geometry Boolean operations and intersection analysis.
+
+## 3. Boost
+
+Version: 1.67.0  
+License: BSL-1.0  
+Project: https://www.boost.org/  
+Upstream Source: https://www.boost.org/releases/1.67.0/  
+License File: boost-LICENSE.txt
+
+Bundled with the val3dity Windows runtime.
+
+Distributed files:
+
+- boost_filesystem-vc141-mt-x64-1_67.dll
+- boost_system-vc141-mt-x64-1_67.dll
+
+## 4. GEOS (Geometry Engine Open Source)
+
+Version: 3.8.1  
+C API Version: 1.13.3  
+License: LGPL-2.1-or-later  
+Project: https://libgeos.org/  
+Upstream Source: https://download.osgeo.org/geos/geos-3.8.1.tar.bz2  
+License File: geos-LICENSE.txt
+
+Bundled with the val3dity Windows runtime.
+
+Distributed files:
+
+- geos.dll
+- geos_c.dll
+
+## 5. GNU Multiple Precision Arithmetic Library (GMP)
+
+Version: 5.0.1  
+Copyright: Free Software Foundation, Inc.  
+License: LGPL-3.0-or-later  
+Project: https://gmplib.org/  
+Upstream Source: https://ftp.gnu.org/gnu/gmp/gmp-5.0.1.tar.bz2  
+License Files:
+
+- gmp-LICENSE.txt
+- val3dity-LICENSE.txt (GPL-3.0)
+
+Bundled with the val3dity Windows runtime.
+
+Distributed file:
+
+- libgmp-10.dll
+
+## 6. GNU MPFR
+
+Version: 3.0.0  
+Copyright: Free Software Foundation, Inc.  
+License: LGPL-3.0-or-later  
+Project: https://www.mpfr.org/  
+Upstream Source: https://www.mpfr.org/mpfr-3.0.0/  
+License Files:
+
+- mpfr-LICENSE.txt
+- val3dity-LICENSE.txt (GPL-3.0)
+
+Bundled with the val3dity Windows runtime.
+
+Distributed file:
+
+- libmpfr-4.dll
+
+---
+
+All third-party components remain subject to their original copyright notices, license terms, and warranty disclaimers.
+
+Nothing in this notice limits the rights granted to recipients under the applicable third-party licenses.
